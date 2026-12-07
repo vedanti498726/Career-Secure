@@ -1,0 +1,182 @@
+
+import os
+import time
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+
+load_dotenv()
+
+api_key = os.getenv("GEMINI_API_KEY")
+
+client = genai.Client(api_key=api_key)
+
+
+def generate_with_retry(contents):
+    """Retry temporary Gemini API errors up to 3 times."""
+
+    for attempt in range(3):
+        try:
+            return client.models.generate_content(
+                model="gemini-3.6-flash",
+                contents=contents
+            )
+
+        except Exception as e:
+            error_message = str(e).upper()
+
+            temporary_errors = [
+                "503",
+                "UNAVAILABLE",
+                "429",
+                "RESOURCE_EXHAUSTED",
+                "500",
+                "INTERNAL",
+                "TIMEOUT"
+            ]
+
+            is_temporary = any(
+                error in error_message
+                for error in temporary_errors
+            )
+
+            if not is_temporary or attempt == 2:
+                raise
+
+            # Wait 2 seconds, then 4 seconds before retrying.
+            time.sleep(2 * (attempt + 1))
+
+
+def get_gemini_summary(title, description, prediction, risk_score, image=None):
+
+    prompt = f"""
+You are an AI assistant for CareerSecure, an AI Fake Job & Internship Detection System.
+
+Analyze this job opportunity carefully.
+
+Job Title:
+{title}
+
+Job Description:
+{description}
+
+Machine Learning Prediction:
+{prediction}
+
+Machine Learning Risk Score:
+{risk_score}%
+
+If a screenshot is provided, analyze the screenshot together with the
+job title and job description.
+
+Look for:
+- Company name
+- Job title
+- Salary
+- Email address
+- Phone number
+- Website
+- Application method
+- Registration fees
+- Payment requests
+- Suspicious claims
+- Suspicious links
+- Other warning signs
+
+Do not invent information.
+
+Use exactly these four sections:
+
+AI Summary:
+Give a short summary of the opportunity.
+
+Warning Signs:
+List suspicious signs, if there are any.
+
+Safety Recommendation:
+Give practical safety advice to the applicant.
+
+Overall Assessment:
+Say whether the applicant should proceed carefully,
+investigate further, or the opportunity appears relatively safe.
+"""
+
+    try:
+        # TEXT ONLY
+        if image is None or image.filename == "":
+            response = generate_with_retry(prompt)
+
+        # TEXT + IMAGE
+        else:
+            image_bytes = image.read()
+
+            image_part = types.Part.from_bytes(
+                data=image_bytes,
+                mime_type=image.mimetype
+            )
+
+            response = generate_with_retry([
+                prompt,
+                image_part
+            ])
+
+        return response.text
+
+    except Exception as e:
+        return f"Gemini API Error: {str(e)}"
+
+
+def analyze_job_link_with_gemini(
+    job_url,
+    page_title,
+    page_text,
+    website_status
+):
+
+    prompt = f"""
+You are an AI assistant for CareerSecure, a fake job and internship
+detection system.
+
+Analyze the following job website information.
+
+Job/Application URL:
+{job_url}
+
+Website Status:
+{website_status}
+
+Website Title:
+{page_title}
+
+Website Content:
+{page_text[:12000]}
+
+Give a simple analysis for a job seeker.
+
+Use exactly these four sections:
+
+AI Summary:
+Summarize what the webpage appears to be about.
+
+Warning Signs:
+List suspicious signs if there are any.
+Pay attention to requests for money, registration fees,
+personal information, suspicious contact details,
+unusual promises, and suspicious job claims.
+
+Safety Recommendation:
+Give practical safety advice to the applicant.
+
+Overall Assessment:
+Say whether the applicant should proceed carefully,
+investigate further, or avoid the opportunity.
+
+Do not invent information that is not present in the webpage content.
+"""
+
+    try:
+        response = generate_with_retry(prompt)
+        return response.text
+
+    except Exception as e:
+        return f"Gemini API Error: {str(e)}"
