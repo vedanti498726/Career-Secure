@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerSecure - Analysis Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🛡️ CareerSecure
+        </div>
+
+        <nav>
+
+            <a href="/dashboard" class="menu-item">
+                🏠 Dashboard
+            </a>
+
+            <a href="/collect-jobs" class="menu-item">
+                🤖 Job Collect
+            </a>
+
+            <a href="/history" class="menu-item">
+                📜 History
+            </a>
+
+            <a href="/logout" class="menu-item">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <h1>CareerSecure</h1>
+
+            <p>
+                AI Fake Job & Internship Detection System
+            </p>
+
+        </div>
+
+
+        <!-- RESULT BOX -->
+        <div class="result-box">
+
+            <h2>🔍 Job Analysis Result</h2>
+
+
+            <!-- JOB TITLE -->
+            <div class="result-section">
+
+                <h3>💼 Job Title</h3>
+
+                <p>{{ title }}</p>
+
+            </div>
+
+
+            <!-- PREDICTION -->
+            <div class="result-section">
+
+                <h3>🤖 Prediction</h3>
+
+                <p class="prediction">
+                    {{ result }}
+                </p>
+
+            </div>
+
+
+            <!-- RISK SCORE -->
+            <div class="result-section">
+
+                <h3>⚠️ Risk Score</h3>
+
+                <div class="risk-container">
+
+                    <div class="risk-bar">
+
+                        <div class="risk-fill"
+                             style="--risk-width: {{ risk_score }}%;">
+                        </div>
+
+                    </div>
+
+                    <strong>{{ risk_score }}%</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- JOB DESCRIPTION -->
+            <div class="result-section">
+
+                <h3>📄 Job Description</h3>
+
+                <div class="description-box">
+                    {{ description }}
+                </div>
+
+            </div>
+
+
+            <!-- GEMINI AI -->
+            <div class="ai-analysis">
+
+                <h2>🤖 Gemini AI Analysis</h2>
+
+                <div class="ai-content">
+                    {{ ai_analysis }}
+                </div>
+
+            </div>
+
+
+            <!-- BUTTON -->
+            <a href="/" class="analyze-again">
+                🔍 Analyze Another Job
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
