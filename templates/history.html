@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerSecure - History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🛡️ CareerSecure
+        </div>
+
+        <nav>
+
+            <a href="/dashboard" class="menu-item">
+                🏠 Dashboard
+            </a>
+
+            <a href="/collect-jobs" class="menu-item">
+                🤖 Job Collect
+            </a>
+
+            <a href="/history" class="menu-item">
+                📜 History
+            </a>
+
+            <a href="/logout" class="menu-item">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <h1>CareerSecure</h1>
+
+            <p>
+                AI Fake Job & Internship Detection System
+            </p>
+
+        </div>
+
+
+        <!-- HISTORY BOX -->
+        <div class="history-box">
+
+            <h2>📜 Analysis History</h2>
+
+            {% if predictions %}
+
+            <div class="history-table">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Job Title</th>
+                            <th>Prediction</th>
+                            <th>Risk Score</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for job in predictions %}
+
+                        <tr>
+
+                            <td>
+                                {{ job[5] }}
+                            </td>
+
+                            <td>
+                                {{ job[1] }}
+                            </td>
+
+                            <td>
+
+                                {% if job[3] == "Fake Job" %}
+
+                                    <span class="fake-status">
+                                        🔴 Fake Job
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="genuine-status">
+                                        🟢 Genuine Job
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                <strong>{{ job[4] }}%</strong>
+                            </td>
+
+                            <td>
+                                <a href="/history/{{ job[0] }}"
+                                   class="view-button">
+                                    View
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="no-history">
+                    📭 No job analyses have been saved yet.
+                </div>
+
+            {% endif %}
+
+
+            <a href="/" class="back-button">
+                🔍 Analyze Another Job
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
