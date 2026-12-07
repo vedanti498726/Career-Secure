@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerSecure - Link Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔗 Link Analysis Result</h1>
+
+
+    <h2>Job/Application Link</h2>
+
+    <div class="description">
+        {{ job_url }}
+    </div>
+
+
+    <h2>🌐 Website Status</h2>
+
+    <div class="description">
+        {{ website_status }}
+    </div>
+
+
+    <h2>📄 Website Title</h2>
+
+    <div class="description">
+        {{ page_title }}
+    </div>
+
+
+    <h2>🔗 Final URL</h2>
+
+    <div class="description">
+        {{ final_url }}
+    </div>
+
+
+    <h2>🔍 Technical Link Assessment</h2>
+
+    <div class="description">
+
+       {% if link_result == "Likely Safe" %}
+
+          🟢 Website Reachable
+
+       {% elif link_result == "Suspicious" %}
+
+          🟠 Website Has Warnings
+
+        {% else %}
+
+           🔴 Website Has Multiple Warnings
+
+        {% endif %}
+
+    </div>
+
+
+    <h2>⚠️ Warning Signs</h2>
+
+    <div class="description">
+
+        {% if warnings %}
+
+            {% for warning in warnings %}
+
+                <p>⚠️ {{ warning }}</p>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                ✅ No obvious suspicious characteristics were detected.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <h2>🛡️ Safety Recommendation</h2>
+
+    <div class="description">
+
+        {% if link_result == "Likely Safe" %}
+
+            The website could be reached and no obvious suspicious
+            characteristics were detected. However, always verify the
+            employer before sharing personal information.
+
+        {% elif link_result == "Suspicious" %}
+
+            Be careful with this website. Verify the employer and
+            website independently before entering personal information.
+
+        {% else %}
+
+            This website has multiple warning signs. Avoid entering
+            passwords, financial information, or making payments until
+            the website and employer have been independently verified.
+
+        {% endif %}
+
+    </div>
+
+    <h2>🤖 Gemini AI Job Analysis</h2>
+
+    <div class="ai-analysis">
+
+    {{ gemini_analysis }}
+
+    </div>
+
+    <a href="/link-checker" class="back-button">
+        ← Check Another Link
+    </a>
+
+</div>
+
+</body>
+
+</html>
