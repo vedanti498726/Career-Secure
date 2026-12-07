@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Application - CareerSecure</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .application-form-container {
+            padding: 30px;
+            max-width: 800px;
+        }
+
+        .form-title {
+            margin-bottom: 25px;
+        }
+
+        .form-title h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .form-title p {
+            margin-top: 8px;
+            color: #a9c4e8;
+        }
+
+        .application-form-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            outline: none;
+        }
+
+        .form-group select option {
+            color: black;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .save-btn {
+            padding: 11px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            padding: 11px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .save-btn:hover,
+        .cancel-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🛡️ CareerSecure
+        </div>
+
+        <nav>
+
+            <a href="/dashboard" class="menu-item">
+                🏠 Dashboard
+            </a>
+
+            <a href="/" class="menu-item">
+                🔍 Analyze Job
+            </a>
+
+            <a href="/collect-jobs" class="menu-item">
+                🤖 Job Collect
+            </a>
+
+            <a href="/link-checker" class="menu-item">
+                🔗 Link Checker
+            </a>
+
+            <a href="/history" class="menu-item">
+                📜 History
+            </a>
+
+            <a href="/applications" class="menu-item active">
+                💼 My Applications
+            </a>
+
+            <a href="#" class="menu-item">
+                ⚙️ Settings
+            </a>
+
+            <a href="/logout" class="menu-item">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div class="top-brand">
+                CareerSecure
+            </div>
+
+            <div class="header-user">
+
+                <div class="notification">
+                    🔔
+                    <span class="notification-dot"></span>
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+                        {{ session["username"][0]|upper }}
+                    </div>
+
+                    <span class="username">
+                        {{ session["username"] }}
+                    </span>
+
+                    <span class="dropdown-arrow">
+                        ⌄
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FORM -->
+        <div class="application-form-container">
+
+            <div class="form-title">
+
+                <h1>➕ Add Application</h1>
+
+                <p>
+                    Add a job or internship to your application tracker.
+                </p>
+
+            </div>
+
+
+            <div class="application-form-card">
+
+                <form action="/add-application" method="POST">
+
+                    <div class="form-group">
+
+                        <label for="job_title">
+                            Job Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="job_title"
+                            name="job_title"
+                            placeholder="Example: Python Developer"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="company">
+                            Company
+                        </label>
+
+                        <input
+                            type="text"
+                            id="company"
+                            name="company"
+                            placeholder="Example: TCS"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="job_url">
+                            Job URL
+                        </label>
+
+                        <input
+                            type="url"
+                            id="job_url"
+                            name="job_url"
+                            placeholder="https://example.com/job"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="applied_date">
+                            Applied Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="applied_date"
+                            name="applied_date"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="status">
+                            Status
+                        </label>
+
+                        <select id="status" name="status">
+
+                            <option value="Saved">
+                                Saved
+                            </option>
+
+                            <option value="Applied">
+                                Applied
+                            </option>
+
+                            <option value="Interview">
+                                Interview
+                            </option>
+
+                            <option value="Selected">
+                                Selected
+                            </option>
+
+                            <option value="Rejected">
+                                Rejected
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-buttons">
+
+                        <button type="submit" class="save-btn">
+                            💾 Save Application
+                        </button>
+
+                        <a href="/applications" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
