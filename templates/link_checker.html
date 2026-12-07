@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerSecure - Link Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🛡️ CareerSecure
+        </div>
+
+        <nav>
+
+            <a href="/" class="menu-item">
+                🔍 Analyze Job
+            </a>
+
+            <a href="/dashboard" class="menu-item">
+                🏠 Dashboard
+            </a>
+
+            <a href="/collect-jobs" class="menu-item">
+                🤖 Job Collect
+            </a>
+
+            <a href="/history" class="menu-item">
+                📜 History
+            </a>
+
+            <a href="/link-checker" class="menu-item">
+                🔗 Link Checker
+            </a>
+
+            <a href="/logout" class="menu-item">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main-content">
+
+        <div class="page-header">
+
+            <h1>🔗 Link Checker</h1>
+
+            <p>
+                Check a job or application link for suspicious characteristics.
+            </p>
+
+        </div>
+
+
+        <!-- LINK CHECKER -->
+
+        <div class="analyze-box">
+
+            <h2>🔗 Check Job/Application Link</h2>
+
+           <form action="/link-checker" method="POST">
+
+                <label for="job_url">
+                    Job/Application URL
+                </label>
+
+                <input
+                    type="url"
+                    id="job_url"
+                    name="job_url"
+                    placeholder="https://example.com/job"
+                    required
+                >
+
+                <button type="submit">
+                    🔍 Check Link
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
