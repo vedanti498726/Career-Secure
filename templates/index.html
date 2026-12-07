@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareerSecure - Analyze Job</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🛡️ CareerSecure
+        </div>
+
+        <nav>
+
+            <a href="/dashboard" class="menu-item">
+                🏠 Dashboard
+            </a>
+
+            <a href="/" class="menu-item active">
+                🔍 Analyze Job
+            </a>
+
+            <a href="/collect-jobs" class="menu-item">
+                🤖 Job Collect
+            </a>
+
+            <a href="/link-checker" class="menu-item">
+                🔗 Link Checker
+            </a>
+
+            <a href="/history" class="menu-item">
+                📜 History
+            </a>
+
+            <a href="/applications" class="menu-item">
+                💼 My Applications
+            </a>
+
+            <a href="/settings" class="menu-item">
+                ⚙️ Settings
+            </a>
+
+            <a href="/logout" class="menu-item">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+
+        
+                <!-- THINK BEFORE YOU APPLY -->
+
+        <div class="safety-card">
+
+            <div class="safety-icon">
+                🛡️
+            </div>
+
+            <h3>Think Before You Apply</h3>
+
+            <p>
+                Let CareerSecure<br>
+                check for you.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+    <!-- Top Left Title -->
+    <div class="top-brand">
+         <h1>
+        Welcome, {{ session["username"] }} 👋
+    </h1>
+
+    <p>
+        AI-powered job safety platform to help you detect fake jobs,<br>
+        check suspicious links and build a safer career.
+    </p>
+
+    </div>
+
+    <!-- Top Right User Area -->
+    <div class="header-user">
+
+        <div class="notification">
+            🔔
+            <span class="notification-dot"></span>
+        </div>
+
+        <div class="user-profile">
+
+            <div class="user-avatar">
+                {{ session["username"][0]|upper }}
+            </div>
+
+            <span class="username">
+                {{ session["username"] }}
+            </span>
+
+            <span class="dropdown-arrow">⌄</span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+        <!-- ================= ANALYZE CARD ================= -->
+
+        <div class="analyze-box">
+
+            <h2>
+                🔍 Analyze a Job
+            </h2>
+
+
+            <form action="/predict"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+
+                <!-- JOB TITLE -->
+
+                <label for="job_title">
+                    Job Title
+                </label>
+
+                <input
+                    type="text"
+                    id="job_title"
+                    name="title"
+                    placeholder="Example: Python Developer"
+                    required
+                >
+
+
+                <!-- DESCRIPTION -->
+
+                <label for="description">
+                    Job Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Enter the complete job description..."
+                ></textarea>
+
+
+                <!-- OR -->
+
+                <p>
+                    OR
+                </p>
+
+
+                <!-- SCREENSHOT -->
+
+                <label for="job_image">
+                    📷 Upload Job Screenshot
+                </label>
+
+                <input
+                    type="file"
+                    id="job_image"
+                    name="job_image"
+                    accept="image/png, image/jpeg, image/jpg"
+                >
+
+
+                <!-- ANALYZE BUTTON -->
+
+                <button type="submit">
+                    🔍 Analyze Job
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+
+<footer class="site-footer">
+
+    <span>CareerSecure</span>
+
+    <span>•</span>
+
+    <span>Detect</span>
+
+    <span>•</span>
+
+    <span>Analyze</span>
+
+    <span>•</span>
+
+    <span>Stay Safe</span>
+
+</footer>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
